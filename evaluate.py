@@ -37,7 +37,7 @@ def run_evaluation():
             response = requests.post(
                 API_URL,
                 json={"question": question},
-                timeout=180
+                timeout=90
             )
 
             response.raise_for_status()
