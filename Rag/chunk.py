@@ -1,7 +1,4 @@
 
-from operator import index
-import re
-import pathlib
 
 
 def get_chunks(document,file_name):
@@ -25,6 +22,7 @@ def get_chunks(document,file_name):
 
 def  chunk_list(policy_dir):
     result={}
+    chunk_list=[]
     for file in policy_dir.iterdir():
 
         if file.is_file() and file.suffix.lower() in [".md", ".txt"]:
@@ -45,11 +43,11 @@ def  chunk_list(policy_dir):
                         
                 else:
                     result[line]=[file.name[:-3],section]
-            
-    return result           
+                    chunk_list.append(line)
+    
+    return result,chunk_list         
                         
 
            
-    return result
-dir=pathlib.Path(__file__).resolve().parent.parent/"Policies"
-print(chunk_list(dir))
+# dir=pathlib.Path(__file__).resolve().parent.parent/"Policies"
+# print(len(chunk_list(dir)))
