@@ -6,15 +6,19 @@ from dotenv import load_dotenv
 import asyncio
 from sentence_transformers import SentenceTransformer
 import pathlib
-from Rag import chunk,embed
+from Rag import chunk,embed,llm
 
 load_dotenv()
-PORT=int(os.getenv("PORT",800))
+PORT=int(os.getenv("PORT",8000))
 APP_HOST=os.getenv("APP_HOST","127.0.0.1")
 
 model=SentenceTransformer("all-MiniLM-L6-v2")
 BASE_DIR=pathlib.Path(__file__).resolve().parent
 chunks_map,chunks=chunk.chunk_list(BASE_DIR/"Policies")
+embeddings=model.encode(chunks)
+maps=zip(chunks,embeddings)
+for a,b in maps:
+    chunks_map[a].append(b)
 
 class QuestionRequest(BaseModel):
     question: str=Field(min_length=1,max_length=1000)
@@ -47,27 +51,66 @@ def ask_question(request: QuestionRequest):
         return {
             "error":"Question is required"
         }
-    result=embed.embed_documents(request.question,model,chunks,chunks_map)
-    
+    result=embed.embed_documents(request.question,model,chunks,embeddings)
+    response,nums=llm.get_response(result,request.question)
+    if response is None:
+        return {
+            "question":request.question,
+            "answered":False,
+            "answer":"None",
+            "citations":[]
+        }
     final_result=[]
-    for i in range(len(result)):
+    
+    if response=="None" or nums==[]:
+        return{
+            "question":request.question,
+            "answered":True,
+            "answer":response,
+            "citations":[]
+
+        }
+    
+  
+    for i in nums:
         cites={
-        "doc_id":chunks_map[result[i][1]][0],
-        "section":chunks_map[result[i][1]][1],
-        "quote":result[i][1]
+        "doc_id":chunks_map[result[i-1][1]][0],
+        "section":chunks_map[result[i-1][1]][1],
+        "quote":result[i-1][1]
         }
         final_result.append(cites)
-
+    print(response)
+    
     return {
         "question":request.question,
-        "answered":False,
-        "answer":"The policy assistant is not connected to the policty documents yet.",
-        "citations":[final_result]
+        "answered":True,
+        "answer":response,
+        "citations":final_result
 
     }
 
+# def test(question):
+#     result=embed.embed_documents(question,model,chunks,chunks_map)
+#     response=llm.get_response(result,question)
+#     # response="response"
+#     final_result=[]
+#     for i in range(len(result)):
+#         cites={
+#         "doc_id":chunks_map[result[i][1]][0],
+#         "section":chunks_map[result[i][1]][1],
+#         "quote":result[i][1]
+#         }
+#         final_result.append(cites)
 
+#     return {
+#         "question":question,
+#         "answered":False,
+#         "answer":response,
+#         "citations":[final_result]
 
+#     }
+
+# print(test("How many days annual leave do i have after probation?"))
 @app.get("/health")
 def health_check():
 
@@ -77,8 +120,9 @@ def health_check():
 
 if __name__=="__main__":
     uvicorn.run(
-        "api:app",
+        app,
         host=APP_HOST,
         port=PORT,
-        reload=True
+        reload=False,
+        log_level="debug"
     )

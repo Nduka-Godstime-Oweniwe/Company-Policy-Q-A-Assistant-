@@ -3,3 +3,5 @@ uvicorn
 python-dotenv
 sentence-transformers
 scikit-learn
+google-genai
+pandas

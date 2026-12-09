@@ -1,0 +1,42 @@
+id,question,answered,answer,citations,outcome,notes
+1,How many days of annual leave do I get after my probation ends?,True,"Full-time employees receive 20 working days of paid annual leave per calendar year after completing probation.
+
+Order of Citations: 1",01_annual_leave_policy#3,,
+2,"How many unused leave days can I carry over into next year, and when do I have to use them?",True,None,,,
+3,When do I need a medical certificate for sick leave?,True,"A medical certificate from a registered medical practitioner is required for any absence of more than 2 consecutive working days.
+
+Order of Citations: 1",02_sick_leave_policy#3,,
+4,Which days am I expected to be in the office?,True,"All hybrid staff are expected to be in the office on Tuesday and Thursday, as these are anchor days. Employees in hybrid roles work from the Lagos office at least 2 days per week.
+
+Order of Citations: 1,3",03_remote_and_hybrid_work_policy#1;03_remote_and_hybrid_work_policy#1,,
+5,How far in advance do I need to request an international trip?,True,"International travel must be requested at least 21 days before departure.
+
+Order of Citations: 1",04_business_travel_policy#2,,
+6,What is the deadline for submitting an expense claim?,True,"Expense claims must be submitted in the Spendly expense tool within **30 days** of the expense. 
+
+Additionally, to be paid with that month's payroll, approved claims must be submitted **before the 20th** of the month. Claims submitted on or after the 20th will be paid in the following month's payroll.
+
+Order of Citations: 1, 2",05_expense_reimbursement_policy#2;05_expense_reimbursement_policy#4,,
+7,I lost my work laptop. What should I do?,True,"You must report your lost device to IT Support (it-support@kestrelnova.example) within 24 hours. IT will remotely lock and wipe the device. If the device was stolen, you must also report the theft to the police and share the report reference with IT.
+
+Order of Citations: 2",06_it_equipment_and_security_policy#2,,
+8,What is my yearly budget for training and courses?,True,"Each permanent employee has a learning budget of NGN 400,000 per calendar year for courses, certifications, conferences, and books. Unused budget does not carry over.
+
+Order of Citations: 1",07_learning_and_development_policy#1,,
+9,How much paternity leave do I get?,True,"Fathers and partners receive **10 working days** of paternity leave at full pay. Secondary carers of an adopted child are also entitled to this same leave. 
+
+Important conditions and limitations:
+- It must be taken within **3 months** of the child's birth or adoption.
+- It may be taken in up to two blocks.
+
+Order of Citations: 1, 2",08_parental_leave_policy#2;08_parental_leave_policy#3,,
+10,"A supplier sent me a gift worth NGN 25,000. Can I keep it?",True,"You must declare the gift to Compliance (compliance@kestrelnova.example) within 5 working days. Compliance will then decide whether the gift may be kept, returned, or donated.
+
+Order of Citations: 2",09_code_of_conduct_gifts_policy#2,,
+11,"I stayed in a hotel costing NGN 70,000 per night on a domestic work trip. Is that within the limit, and who needs to approve my claim?",,"API Error: HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=180)",,,API request failed; rerun this question.
+12,"The company paid NGN 300,000 for my certification. If I resign 8 months after finishing it, what do I owe, and what happens to my unused annual leave?",True,"You owe 50% of the certification cost, which is NGN 150,000, because the cost exceeded NGN 200,000 and you are resigning within 12 months of completing it. This amount will be deducted from your final salary where possible. Regarding your annual leave, any accrued but unused leave for the current year will be paid out at your basic daily rate in your final salary.
+
+Order of Citations: 1,3",07_learning_and_development_policy#4;01_annual_leave_policy#6,,
+13,What percentage of my salary does the company contribute to my pension?,True,None,,,
+14,Can I bring my dog to the office?,True,None,,,
+15,What is the vesting schedule for employee stock options?,,"API Error: HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=180)",,,API request failed; rerun this question.
