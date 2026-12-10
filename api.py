@@ -3,11 +3,16 @@ from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, field_validator
+import time
 import os
 import uvicorn
 from dotenv import load_dotenv
+# start=time.time()
 from sentence_transformers import SentenceTransformer
+# end=time.time()
+# print(f"SentenceTransformer imported in {end-start} seconds.")
 from pathlib import Path
+
 
 # Project directory
 BASE_DIR = Path(__file__).resolve().parent
@@ -19,26 +24,48 @@ from Rag import chunk, embed, llm
 
 
 # Environment configuration
-PORT = int(os.getenv("PORT", 8000))
-APP_HOST = os.getenv("APP_HOST", "127.0.0.1")
+try:
+    PORT = int(os.getenv("PORT", 8000))
+except ValueError:
+    PORT = 8000
+try:
+    APP_HOST = os.getenv("APP_HOST", "127.0.0.1")
+except ValueError:
+    APP_HOST = "127.0.0.1"  
 
 
 # Load embedding model
-model = SentenceTransformer("all-MiniLM-L6-v2")
+# start=time.time()
+try:
+    EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL")
+    model = SentenceTransformer(EMBEDDING_MODEL)
+except:
+    model=SentenceTransformer("all-MiniLM-L6-v2")
+# end=time.time()
+# print(f"Model loaded in {end-start} seconds.")
 
 
 # Load and process policy documents
+# start=time.time()
 chunks_map, chunks = chunk.chunk_list(BASE_DIR / "Policies")
+# end=time.time()
+# print(f"Policy documents loaded and processed in {end-start} seconds.")
 
 if not chunks:
     raise RuntimeError("No policy chunks were loaded.")
 
 # Generate embeddings once when the application starts
+# start=time.time()
 embeddings = model.encode(chunks)
+# end=time.time()
+# print(f"Embeddings generated in {end-start} seconds.")
 
 # Attach embeddings to their corresponding chunks
+# start=time.time()
 for text, embedding in zip(chunks, embeddings):
     chunks_map[text].append(embedding)
+# end=time.time()
+# print(f"Embeddings attached to chunks in {end-start} seconds.")
 
 
 # Request schema

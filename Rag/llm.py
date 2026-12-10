@@ -65,19 +65,27 @@ def get_response(contexts,question):
     # print(contexts)
     client=genai.Client(api_key=os.getenv("GEMINI_API_KEY"), http_options={"api_version":"v1beta"})
     prompt=get_prompt(contexts,question)
-    for model in client.models.list():
-        if "generateContent" in (model.supported_actions or []):
-            try:
-                response=client.models.generate_content(model=model.name,contents=prompt)
-                if response.text.strip()=="None":
-                    return "The policy documents do not contain information about this.",[]
-                # print("I got this REsponse:\n",response.text)
-                actual_response,nums=get_cites(response.text)
-                return actual_response,nums
-                
-            except:
-                print("Unavailable model:",model.name)
-                continue
+    try:
+        response=client.models.generate_content(model=os.getenv("GEMINI_MODEL"),contents=prompt)
+        if response.text.strip()=="None":
+            return "The policy documents do not contain information about this.",[]
+        # print("I got this REsponse:\n",response.text)
+        actual_response,nums=get_cites(response.text)
+        return actual_response,nums
+    except:
+        for model in client.models.list():
+            if "generateContent" in (model.supported_actions or []):
+                try:
+                    response=client.models.generate_content(model=model.name,contents=prompt)
+                    if response.text.strip()=="None":
+                        return "The policy documents do not contain information about this.",[]
+                    # print("I got this REsponse:\n",response.text)
+                    actual_response,nums=get_cites(response.text)
+                    return actual_response,nums
+                    
+                except:
+                    # print("Unavailable model:",model.name)
+                    continue
     return None,[]
     
 
